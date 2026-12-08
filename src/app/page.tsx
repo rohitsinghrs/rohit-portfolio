@@ -587,7 +587,7 @@ export default function Home() {
           Rohit Singh<span>.</span>
         </a>
 
-        <span>© {new Date().getFullYear()} ROHIT SINGH</span>
+        <span>© 2026 ROHIT SINGH</span>
 
         <a href="#home" className="back-to-top">
           BACK TO TOP ↑
