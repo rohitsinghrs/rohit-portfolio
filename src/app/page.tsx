@@ -1,600 +1,749 @@
-
 "use client";
 
+import { useState, useRef } from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
-import { useState } from "react";
+import {
+  ArrowDown,
+  ArrowDownRight,
+  ArrowUp,
+  ArrowUpRight,
+  Code2,
+  Database,
+  BrainCircuit,
+  Layers3,
+  Menu,
+  X,
+  GraduationCap,
+  FlaskConical,
+} from "lucide-react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 
-const skills = [
-  {
-    category: "Programming",
-    items: ["Python","Java Basics", "JavaScript", "TypeScript", "SQL"],
-  },
-  {
-    category: "Development",
-    items: ["Next.js", "React", "FastAPI", "HTML", "CSS", "REST APIs"],
-  },
-  {
-    category: "AI & Machine Learning",
-    items: ["Machine Learning", "Scikit-learn", "PyTorch", "Numpy", "AI Integration", "RAG", "LLM"],
-  },
-  {
-    category: "Database & Tools",
-    items: ["SQL", "PostgreSQL", "Git", "GitHub", "VS Code", "CodeCarbon", "Google Colab"],
-  },
-];
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const projects = [
   {
     number: "01",
-    title: "V-Fit AI",
-    category: "AI · Fashion Technology · Full Stack",
+    name: "V-Fit AI",
+    type: "AI · Fashion Technology · Full Stack",
     description:
       "An AI-powered fashion and shopping assistant concept designed to help users discover clothing and accessories through personalized recommendations and intelligent interactions.",
-    technologies: ["Next.js", "FastAPI", "PostgreSQL", "AI"],
-    status: "In Development",
+    stack: ["Next.js", "FastAPI", "PostgreSQL", "AI"],
+    status: "In development",
     github: "https://github.com/rohitsinghrs/V-Fit-AI",
+    live: "",
+    visual: "vfit",
   },
-
-{
-  number: "02",
-  title: "AI WasteWise",
-  category: "AI · Machine Learning · Sustainability · Full Stack",
-  description:
-    "An AI-powered waste classification and smart waste management platform that identifies waste materials from images and provides responsible disposal recommendations to promote sustainable consumption.",
-  technologies: [
-    "Python",
-    "TensorFlow",
-    "MobileNetV2",
-    "Streamlit",
-    "FastAPI",
-    "PostgreSQL"
-  ],
-  status: "In Development",
-  github: "https://github.com/rohitsinghrs/AI-WasteWise",
-  live: "https://ai-wastewise-mjrh2un5zmbkth2ldsl3ha.streamlit.app/",
-},
-
+  {
+    number: "02",
+    name: "AI WasteWise",
+    type: "Artificial Intelligence · Sustainability",
+    description:
+      "An AI-based waste classification project designed to identify waste categories and support smarter disposal decisions through machine learning.",
+    stack: ["Python", "TensorFlow", "MobileNetV2", "Streamlit", "FastAPI"],
+    status: "In development",
+    github: "https://github.com/rohitsinghrs/AI-WasteWise",
+    live: "https://ai-wastewise-mjrh2un5zmbkth2ldsl3ha.streamlit.app/",
+    visual: "waste",
+  },
   {
     number: "03",
-    title: "Green AI Benchmark",
-    category: "Research · Machine Learning · Sustainability",
+    name: "Green AI Benchmark",
+    type: "Research · Machine Learning · Green Computing",
     description:
-      "An empirical research project investigating the relationship between machine learning architectures, computational efficiency and energy consumption across CPU and GPU environments.",
-    technologies: ["Python", "Scikit-learn", "CodeCarbon", "GPU"],
-    status: "Research Project",
+      "A research project exploring how machine-learning architectures and computational efficiency relate to energy consumption and carbon emissions across hardware environments.",
+    stack: ["Python", "Scikit-learn", "CodeCarbon", "PyTorch"],
+    status: "Research project",
     github: "https://github.com/rohitsinghrs/Green-AI-Carbon-Benchmark",
+    live: "",
+    visual: "green",
   },
 ];
 
-const socialLinks = {
-  LinkedIn: "https://www.linkedin.com/in/rohit-singh-1a2b3c4d5e/",
-  github: "https://github.com/rohitsinghrs",
-  leetcode: "https://leetcode.com/u/Rohit_leetcoder1/",
-};
+const skillGroups = [
+  {
+    number: "01",
+    title: "Programming",
+    icon: Code2,
+    skills: ["Python", "JavaScript", "TypeScript", "Java Basics", "SQL"],
+  },
+  {
+    number: "02",
+    title: "Development",
+    icon: Layers3,
+    skills: ["Next.js", "React", "FastAPI", "HTML", "CSS", "REST APIs"],
+  },
+  {
+    number: "03",
+    title: "AI & Machine Learning",
+    icon: BrainCircuit,
+    skills: ["Machine Learning", "Scikit-learn", "PyTorch", "NumPy", "LLMs", "RAG"],
+  },
+  {
+    number: "04",
+    title: "Tools & Database",
+    icon: Database,
+    skills: ["PostgreSQL", "Git", "GitHub", "VS Code", "Google Colab", "CodeCarbon"],
+  },
+];
 
-export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
+const education = [
+  {
+    period: "2024 — 2027",
+    degree: "B.Tech — Computer Science & Engineering",
+    institute: "Ajay Kumar Garg Engineering College",
+    location: "Ghaziabad, Uttar Pradesh",
+  },
+  {
+    period: "2020 — 2023",
+    degree: "Diploma — Computer Science & Engineering",
+    institute: "Maharana Pratap Polytechnic College",
+    location: "India",
+  },
+  {
+    period: "2018 — 2020",
+    degree: "Senior Secondary Education",
+    institute: "Govt. GSVS Inter College",
+    location: "India",
+  },
+];
 
-  const closeMenu = () => setMenuOpen(false);
+const navItems = [
+  ["About", "#about"],
+  ["Skills", "#skills"],
+  ["Work", "#work"],
+  ["Research", "#research"],
+  ["Journey", "#journey"],
+];
+
+function SectionLabel({
+  number,
+  children,
+}: {
+  number: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="section-label">
+      <span>{number}</span>
+      <span>{children}</span>
+    </div>
+  );
+}
+
+function ProjectVisual({ type }: { type: string }) {
+  if (type === "vfit") {
+    return (
+      <div className="project-visual vfit-visual">
+        <div className="visual-topline">
+          <span>V-FIT / AI STUDIO</span>
+          <span>PERSONAL STYLE SYSTEM</span>
+        </div>
+        <div className="vfit-layout">
+          <div className="vfit-side">
+            <div className="visual-logo">v.</div>
+            <span>DISCOVER</span>
+            <span>YOUR STYLE</span>
+            <span>COLLECTIONS</span>
+            <span>PROFILE</span>
+          </div>
+          <div className="vfit-main">
+            <div className="vfit-heading">
+              <small>YOUR PERSONAL STYLE SPACE</small>
+              <h3>Style meets intelligence.</h3>
+              <p>Discover pieces that feel like you.</p>
+            </div>
+            <div className="vfit-products">
+              <div className="fashion-card fashion-one">
+                <span>01 / EDIT</span>
+                <div className="fashion-shape" />
+                <small>THE EVERYDAY EDIT</small>
+              </div>
+              <div className="fashion-card fashion-two">
+                <span>02 / STYLE</span>
+                <div className="fashion-shape" />
+                <small>MODERN ESSENTIALS</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="visual-bottomline">
+          <span>PERSONALIZED DISCOVERY</span>
+          <span>V-FIT AI — CONCEPT</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (type === "waste") {
+    return (
+      <div className="project-visual waste-visual">
+        <div className="visual-topline">
+          <span>WASTEWISE / INTELLIGENCE</span>
+          <span>SMARTER DISPOSAL</span>
+        </div>
+        <div className="waste-content">
+          <div className="waste-heading">
+            <small>AI-POWERED WASTE CLASSIFICATION</small>
+            <h3>Make every<br />waste count.</h3>
+            <p>Identify. Classify. Dispose responsibly.</p>
+          </div>
+          <div className="waste-dashboard">
+            <div className="waste-dash-head">
+              <span>Classification result</span>
+              <span className="live-dot">● LIVE</span>
+            </div>
+            <div className="waste-object">
+              <div className="waste-object-shape">♻</div>
+            </div>
+            <div className="waste-result">
+              <small>DETECTED CATEGORY</small>
+              <strong>Waste Analysis</strong>
+              <span>AI-assisted identification</span>
+            </div>
+            <div className="waste-progress"><i /></div>
+          </div>
+        </div>
+        <div className="visual-bottomline">
+          <span>AI FOR A CLEANER FUTURE</span>
+          <span>WASTEWISE / PROJECT</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <main className="portfolio">
+    <div className="project-visual green-visual">
+      <div className="visual-topline">
+        <span>GREEN AI / RESEARCH LAB</span>
+        <span>COMPUTING RESPONSIBLY</span>
+      </div>
+      <div className="green-content">
+        <div>
+          <small>MEASURING THE COST OF INTELLIGENCE</small>
+          <h3>Build smarter.<br />Measure better.</h3>
+          <p>Exploring energy-aware machine learning.</p>
+        </div>
+        <div className="green-chart">
+          <div className="chart-caption">COMPUTATIONAL PROFILE</div>
+          <div className="chart-bars">
+            {[42, 70, 52, 88, 62, 96, 74, 48, 82, 58].map((height, i) => (
+              <i key={i} style={{ height: `${height}%` }} />
+            ))}
+          </div>
+          <div className="chart-axis">
+            <span>MODEL A</span><span>MODEL B</span><span>MODEL C</span>
+          </div>
+        </div>
+      </div>
+      <div className="visual-bottomline">
+        <span>ENERGY · EFFICIENCY · EMISSIONS</span>
+        <span>GREEN AI / STUDY</span>
+      </div>
+    </div>
+  );
+}
+
+function ProjectCard({ project }: { project: (typeof projects)[number] }) {
+  return (
+    <article className="project-card" data-reveal>
+      <div className="project-preview">
+        <ProjectVisual type={project.visual} />
+        <span className="project-status">
+          <i /> {project.status}
+        </span>
+      </div>
+
+      <div className="project-info">
+        <div className="project-meta">
+          <span>{project.number} / SELECTED PROJECT</span>
+          <span>2026</span>
+        </div>
+        <h3>{project.name}</h3>
+        <p className="project-type">{project.type}</p>
+        <p className="project-description">{project.description}</p>
+
+        <div className="project-stack">
+          {project.stack.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </div>
+
+        <div className="project-links">
+          <a href={project.github} target="_blank" rel="noreferrer">
+            GitHub <ArrowUpRight size={16} />
+          </a>
+          {project.live ? (
+            <a href={project.live} target="_blank" rel="noreferrer">
+              Live preview <ArrowUpRight size={16} />
+            </a>
+          ) : (
+            <span className="preview-only">PREVIEW / DEVELOPMENT</span>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default function Home() {
+  const root = useRef<HTMLDivElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useGSAP(
+    () => {
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (reduceMotion) return;
+
+      const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      intro
+        .from(".hero-eyebrow", { y: 20, opacity: 0, duration: 0.7 })
+        .from(".hero-title-line", {
+          yPercent: 110,
+          opacity: 0,
+          duration: 1,
+          stagger: 0.13,
+        }, "-=0.35")
+        .from(".hero-description, .hero-actions, .hero-image-wrap", {
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.15,
+        }, "-=0.5");
+
+      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
+        gsap.fromTo(
+          element,
+          { y: 42, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: element,
+              start: "top 88%",
+              once: true,
+            },
+          }
+        );
+      });
+
+      gsap.to(".orbit-system", {
+        rotate: 360,
+        duration: 55,
+        ease: "none",
+        repeat: -1,
+      });
+
+      gsap.to(".hero-orbit", {
+        rotate: -360,
+        duration: 70,
+        ease: "none",
+        repeat: -1,
+      });
+    },
+    { scope: root }
+  );
+
+  return (
+    <main ref={root}>
+      <div className="site-grid" aria-hidden="true" />
 
       {/* NAVIGATION */}
-
       <header className="navbar">
-        <div className="nav-container">
+        <a href="#home" className="brand" aria-label="Rohit Singh home">
+          <span className="brand-symbol">R.</span>
+          <span>Rohit Singh</span>
+        </a>
 
-          <a href="#home" className="brand" onClick={closeMenu}>
-            Rohit Singh<span>.</span>
-          </a>
-
-          <button
-            className="menu-toggle"
-            aria-label="Toggle navigation"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {menuOpen ? "CLOSE −" : "MENU +"}
-          </button>
-
-          <nav className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
-            <a href="#projects" onClick={closeMenu}>Work</a>
-            <a href="#about" onClick={closeMenu}>About</a>
-            <a href="#skills" onClick={closeMenu}>Expertise</a>
-            <a href="#research" onClick={closeMenu}>Research</a>
-
-            <a
-              href="#contact"
-              className="nav-contact"
-              onClick={closeMenu}
-            >
-              Let's talk <span>↗</span>
+        <nav className={menuOpen ? "nav-links nav-open" : "nav-links"}>
+          {navItems.map(([label, href]) => (
+            <a key={label} href={href} onClick={() => setMenuOpen(false)}>
+              {label}
             </a>
-          </nav>
+          ))}
+        </nav>
 
-        </div>
+        <a className="nav-contact" href="#contact">
+          Let&apos;s talk <ArrowUpRight size={16} />
+        </a>
+
+        <button
+          className="mobile-menu"
+          aria-label="Toggle navigation"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <X /> : <Menu />}
+        </button>
       </header>
 
-      {/* HERO SECTION */}
+      {/* HERO */}
+      <section className="hero section-shell" id="home">
+        <div className="hero-copy">
+          <div className="hero-eyebrow">
+            <span className="availability-dot" />
+            COMPUTER SCIENCE STUDENT · DEVELOPER · AI ENTHUSIAST
+          </div>
 
-      <section className="hero" id="home">
-
-        <div className="hero-grain" />
-
-        <div className="hero-topline">
-          <span>
-            <i className="availability-dot" />
-            ENGINEER · DEVELOPER · BUILDER
-          </span>
-
-          <span>BASED IN INDIA · THINKING BEYOND</span>
-        </div>
-
-        <div className="hero-side-info">
-          <span className="side-number">01 / PRESENCE</span>
-          <span className="side-plus">+</span>
-          <span>SOFTWARE ENGINEERING</span>
-          <span>ARTIFICIAL INTELLIGENCE</span>
-          <span>DATA & RESEARCH</span>
-        </div>
-
-        {/* YOUR PORTRAIT */}
-
-        <div className="portrait-wrapper">
-          <div className="portrait-light" />
-
-          <Image
-            src="/images/rohit-portrait-editorial.png"
-            alt="Portrait of Rohit Singh"
-            fill
-            priority
-            sizes="(max-width: 600px) 90vw, 500px"
-            className="portrait-image"
-          />
-        </div>
-
-        {/* HERO CONTENT */}
-
-        <div className="hero-content">
-
-          <p className="hero-kicker">
-            A HUMAN PERSPECTIVE ON TECHNOLOGY
-          </p>
-
-          <h1 className="hero-title">
-            Rohit <em>Singh</em>
+          <h1 className="hero-title" aria-label="Building ideas into intelligent digital experiences.">
+            <span className="hero-title-line">Building</span>
+            <span className="hero-title-line">Ideas Into</span>
+            <span className="hero-title-line hero-title-accent">
+              Intelligent
+            </span>
+            <span className="hero-title-line">Experiences.</span>
           </h1>
 
           <p className="hero-description">
-            I build intelligent products, explore emerging
-            technologies, and turn ideas into practical solutions.
+            I&apos;m Rohit — a Computer Science student who enjoys building
+            digital products, exploring AI, and turning complex ideas into
+            useful experiences.
           </p>
 
           <div className="hero-actions">
-
-            <a href="#projects" className="hero-button hero-button-primary">
-              Explore my work
-              <span>↓</span>
+            <a href="#work" className="button-primary">
+              Explore my work <ArrowUpRight size={17} />
             </a>
-
-            <a href="#contact" className="hero-button hero-button-secondary">
-              Start a conversation
-              <span>↗</span>
+            <a href="#about" className="button-text">
+              More about me <ArrowDownRight size={17} />
             </a>
-
           </div>
 
-          <a href="#about" className="scroll-indicator">
-            <span className="scroll-line" />
-            SCROLL TO EXPLORE
-          </a>
-
+          <div className="hero-bottom-note">
+            <span>BASED IN INDIA</span>
+            <span>OPEN TO LEARNING & OPPORTUNITIES</span>
+          </div>
         </div>
 
-        <div className="hero-bottomline">
-          <span>CURIOUS BY NATURE.</span>
-          <span>BUILT THROUGH EXPERIMENTATION.</span>
+        <div className="hero-image-wrap">
+          <div className="hero-orbit" aria-hidden="true" />
+          <div className="hero-image-frame">
+            <Image
+              src="/images/Monochrome Bearded Profile Cutout.png"
+              alt="Portrait of Rohit Singh"
+              fill
+              priority
+              sizes="(max-width: 800px) 90vw, 48vw"
+              className="hero-image"
+            />
+            <div className="image-index">ROHIT / 001</div>
+          </div>
+          <div className="hero-image-caption">
+            <span>CURIOUS BY NATURE.</span>
+            <span>BUILT THROUGH CODE.</span>
+          </div>
+          <div className="hero-side-label">DESIGN · CODE · RESEARCH</div>
         </div>
 
+        <a href="#about" className="scroll-cue">
+          <span>SCROLL TO EXPLORE</span>
+          <ArrowDown size={15} />
+        </a>
       </section>
 
-      {/* ABOUT SECTION */}
-
-      <section className="section about-section" id="about">
-
-        <div className="section-heading">
-          <span className="section-index">01 — ABOUT ME</span>
-          <span className="heading-line" />
+      {/* MARQUEE */}
+      <div className="marquee" aria-label="Areas of interest">
+        <div className="marquee-track">
+          {Array.from({ length: 2 }).map((_, index) => (
+            <div className="marquee-group" key={index}>
+              <span>FULL-STACK DEVELOPMENT</span><i />
+              <span>ARTIFICIAL INTELLIGENCE</span><i />
+              <span>MACHINE LEARNING</span><i />
+              <span>GREEN COMPUTING</span><i />
+            </div>
+          ))}
         </div>
+      </div>
+
+      {/* ABOUT */}
+      <section className="section-shell about-section" id="about">
+        <SectionLabel number="01">ABOUT ME</SectionLabel>
 
         <div className="about-layout">
-
-          <div className="about-main">
-
-            <h2 className="section-title">
-              Technology with purpose.
-              <br />
-              <em>Ideas with impact.</em>
+          <div className="about-copy" data-reveal>
+            <h2 className="section-heading">
+              I design, build, and explore the <em>possibilities</em> of
+              technology.
             </h2>
-
-            <p className="body-copy">
-              I am a Computer Science Engineering student
-              interested in software development, artificial
-              intelligence and data-driven technologies.
+            <p className="body-large">
+              I&apos;m a final-year Computer Science Engineering student
+              interested in full-stack development, artificial intelligence,
+              and practical problem-solving.
             </p>
-
-            <p className="body-copy">
-              I enjoy exploring complex problems, experimenting
-              with emerging technologies and building practical
-              applications that solve real-world challenges.
+            <p className="body-muted">
+              My focus is on creating useful applications, understanding how
+              systems work behind the scenes, and experimenting with
+              technology that can solve real-world problems.
             </p>
-
-            <p className="body-copy">
-              My approach combines curiosity, continuous learning
-              and a focus on creating useful digital experiences.
-            </p>
-
+            <a href="#work" className="inline-link">
+              Discover what I&apos;m building <ArrowUpRight size={17} />
+            </a>
           </div>
 
-          <aside className="about-details">
-
-            <div className="detail-item">
-              <span>NAME</span>
-              <strong>Rohit Singh</strong>
+          <div className="orbit-panel" data-reveal>
+            <div className="orbit-caption">MY DIGITAL TOOLKIT</div>
+            <div className="orbit-system">
+              <div className="orbit-ring ring-one" />
+              <div className="orbit-ring ring-two" />
+              <div className="orbit-ring ring-three" />
+              <div className="orbit-center">
+                <span>R.</span>
+                <small>BUILD / LEARN</small>
+              </div>
+              <div className="orbit-node node-react">REACT</div>
+              <div className="orbit-node node-next">NEXT.JS</div>
+              <div className="orbit-node node-python">PYTHON</div>
+              <div className="orbit-node node-ai">AI / ML</div>
+              <div className="orbit-node node-db">POSTGRESQL</div>
+              <div className="orbit-node node-fast">FASTAPI</div>
             </div>
-
-            <div className="detail-item">
-              <span>EDUCATION</span>
-              <strong>B.Tech — Computer Science and Engineering</strong>
+            <div className="orbit-footer">
+              <span><i /> CURRENTLY BUILDING</span>
+              <span>2026</span>
             </div>
-
-            <div className="detail-item">
-              <span>INSTITUTION</span>
-              <strong>Ajay Kumar Garg Engineering College</strong>
-            </div>
-
-            <div className="detail-item">
-              <span>LOCATION</span>
-              <strong>Uttar Pradesh, India</strong>
-            </div>
-
-            <div className="detail-item">
-              <span>AREAS OF INTEREST</span>
-              <strong>Software · AI · Data</strong>
-            </div>
-
-          </aside>
-
+          </div>
         </div>
-
       </section>
 
-      {/* EXPERTISE / SKILLS */}
-
-      <section className="section skills-section" id="skills">
-
-        <div className="section-heading">
-          <span className="section-index">02 — EXPERTISE</span>
-          <span className="heading-line" />
+      {/* SKILLS */}
+      <section className="section-shell skills-section" id="skills">
+        <SectionLabel number="02">CAPABILITIES</SectionLabel>
+        <div className="section-intro" data-reveal>
+          <h2 className="section-heading">
+            Tools I use to turn <em>ideas into reality.</em>
+          </h2>
+          <p className="body-muted">
+            A growing toolkit across software development, data, and AI.
+          </p>
         </div>
-
-        <h2 className="section-title">
-          Tools for turning
-          <br />
-          <em>ideas into reality.</em>
-        </h2>
-
-        <p className="section-intro">
-          Technologies and tools I use while exploring,
-          developing and experimenting with digital solutions.
-        </p>
 
         <div className="skills-grid">
-
-          {skills.map((skill, index) => (
-            <article className="skill-card" key={skill.category}>
-
-              <span className="skill-number">
-                0{index + 1}
-              </span>
-
-              <h3>{skill.category}</h3>
-
-              <div className="skill-list">
-                {skill.items.map((item) => (
-                  <span key={item}>{item}</span>
-                ))}
-              </div>
-
-            </article>
-          ))}
-
+          {skillGroups.map((group) => {
+            const Icon = group.icon;
+            return (
+              <article className="skill-card" key={group.number} data-reveal>
+                <div className="skill-card-top">
+                  <span>{group.number} / 04</span>
+                  <Icon size={22} strokeWidth={1.5} />
+                </div>
+                <h3>{group.title}</h3>
+                <div className="skill-tags">
+                  {group.skills.map((skill) => (
+                    <span key={skill}>{skill}</span>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
         </div>
-
       </section>
 
       {/* PROJECTS */}
-
-      <section className="section projects-section" id="projects">
-
-        <div className="section-heading">
-          <span className="section-index">03 — SELECTED WORK</span>
-          <span className="heading-line" />
+      <section className="section-shell work-section" id="work">
+        <SectionLabel number="03">SELECTED WORK</SectionLabel>
+        <div className="work-heading" data-reveal>
+          <div>
+            <h2 className="section-heading">
+              Projects built with <em>purpose.</em>
+            </h2>
+            <p className="body-muted">
+              A selection of experiments, applications, and research work.
+            </p>
+          </div>
+          <a
+            href="https://github.com/rohitsinghrs"
+            target="_blank"
+            rel="noreferrer"
+            className="github-link"
+          >
+            All repositories <ArrowUpRight size={17} />
+          </a>
         </div>
 
-        <h2 className="section-title">
-          Ideas becoming
-          <br />
-          <em>real projects.</em>
-        </h2>
-
-        <p className="section-intro">
-          A selection of my development and research work.
-        </p>
-
-        <div className="projects-grid">
-
+        <div className="projects-list">
           {projects.map((project) => (
-            <article className="project-card" key={project.number}>
-
-              <div className="project-top">
-                <span>PROJECT / {project.number}</span>
-                <span className="project-status">
-                  {project.status}
-                </span>
-              </div>
-
-              <p className="project-category">
-                {project.category}
-              </p>
-
-              <h3>{project.title}</h3>
-
-              <p className="project-description">
-                {project.description}
-              </p>
-
-              <div className="project-technologies">
-                {project.technologies.map((tech) => (
-                  <span key={tech}>{tech}</span>
-                ))}
-              </div>
-
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-link"
-              >
-                Explore repository <span>↗</span>
-              </a>
-
-            </article>
+            <ProjectCard project={project} key={project.number} />
           ))}
-
         </div>
-
       </section>
 
       {/* RESEARCH */}
-
-      <section className="section research-section" id="research">
-
-        <div className="section-heading">
-          <span className="section-index">04 — RESEARCH</span>
-          <span className="heading-line" />
-        </div>
+      <section className="section-shell research-section" id="research">
+        <SectionLabel number="04">RESEARCH & EXPERIMENTS</SectionLabel>
 
         <div className="research-layout">
-
-          <div>
-            <p className="research-tag">CURRENT RESEARCH DIRECTION</p>
-
-            <h2 className="section-title">
-              Exploring
-              <br />
-              <em>Green AI.</em>
+          <div className="research-copy" data-reveal>
+            <div className="research-icon"><FlaskConical size={22} /></div>
+            <h2 className="section-heading">
+              Exploring the impact of <em>AI on our environment.</em>
             </h2>
-          </div>
-
-          <div className="research-content">
-
-            <p className="body-copy">
-              Investigating how machine learning architecture
-              and computational efficiency relate to energy
-              consumption and carbon emissions.
+            <p className="body-large">
+              My Green AI research explores the relationship between machine
+              learning architecture, computational efficiency, and energy
+              consumption.
             </p>
-
-            <p className="body-copy">
-              The work explores empirical benchmarking across
-              CPU and GPU environments, with a focus on
-              responsible and energy-aware computing.
+            <p className="body-muted">
+              The work focuses on careful measurement and comparison across
+              hardware environments, with the aim of understanding how we can
+              evaluate machine learning systems more responsibly.
             </p>
-
             <a
               href="https://github.com/rohitsinghrs/Green-AI-Carbon-Benchmark"
               target="_blank"
-              rel="noopener noreferrer"
-              className="text-link"
+              rel="noreferrer"
+              className="inline-link"
             >
-              Explore research repository <span>↗</span>
+              Explore research repository <ArrowUpRight size={17} />
             </a>
-
           </div>
 
+          <div className="research-visual" data-reveal>
+            <div className="research-visual-top">
+              <span>GREEN AI / RESEARCH NOTE</span>
+              <span>01 — 03</span>
+            </div>
+            <div className="research-visual-center">
+              <div className="research-circle circle-a" />
+              <div className="research-circle circle-b" />
+              <div className="research-circle circle-c" />
+              <div className="research-core"><BrainCircuit size={34} /></div>
+              <span className="research-point point-a">ARCHITECTURE</span>
+              <span className="research-point point-b">EFFICIENCY</span>
+              <span className="research-point point-c">ENERGY</span>
+            </div>
+            <div className="research-visual-bottom">
+              <span>MEASURE · COMPARE · UNDERSTAND</span>
+              <span>GREEN COMPUTING</span>
+            </div>
+          </div>
         </div>
-
       </section>
 
-      
-
-{/* EDUCATION */}
-
-<section className="section education-section" id="education">
-
-  <div className="section-heading">
-    <span className="section-index">05 — EDUCATION</span>
-    <span className="heading-line" />
-  </div>
-
-  <div className="education-grid">
-
-    {/* B.TECH */}
-    <div className="education-card">
-      <span className="education-label">ACADEMIC JOURNEY / 01</span>
-      <h2>Bachelor of Technology</h2>
-      <h3>Computer Science and Engineering</h3>
-      <p className="education-institute">
-        Ajay Kumar Garg Engineering College
-      </p>
-      <p>Ghaziabad, Uttar Pradesh, India</p>
-
-      <div className="education-meta">
-        <span>Undergraduate Degree</span>
-        <span>2024 - 2027</span>
-      </div>
-
-      <span className="education-note">
-        Building expertise in computer science, software development,
-        problem-solving and emerging technologies.
-      </span>
-    </div>
-
-    {/* DIPLOMA */}
-    <div className="education-card">
-      <span className="education-label">ACADEMIC JOURNEY / 02</span>
-      <h2>Diploma in Computer Science and Engineering</h2>
-      <h3>Technical Education</h3>
-      <p className="education-institute">
-        Maharana Pratap Polytechnic College
-      </p>
-      <p>Gorakhpur, Uttar Pradesh, India</p>
-
-      <div className="education-meta">
-        <span>Technical Education</span>
-        <span>2020 - 2023</span>
-      </div>
-
-      <span className="education-note">
-        Developed technical knowledge and practical foundations
-        for further studies in engineering.
-      </span>
-    </div>
-
-    {/* 12TH */}
-    <div className="education-card">
-      <span className="education-label">ACADEMIC JOURNEY / 03</span>
-      <h2>Senior Secondary (12th)</h2>
-      <h3>Class XII</h3>
-      <p className="education-institute">
-        Govt. GSVS Inter College
-      </p>
-      <p>Maharajganj, Uttar Pradesh, India</p>
-
-      <div className="education-meta">
-        <span>Senior Secondary Education</span>
-        <span>2018 - 2020</span>
-      </div>
-
-      <span className="education-note">
-        Strengthened analytical thinking and academic fundamentals.
-      </span>
-    </div>
-
-    {/* 10TH */}
-    <div className="education-card">
-      <span className="education-label">ACADEMIC JOURNEY / 04</span>
-      <h2>Secondary Education (10th)</h2>
-      <h3>Class X</h3>
-      <p className="education-institute">
-        Masish Sevashram High School
-      </p>
-      <p>Nichlaul, Uttar Pradesh, India</p>
-
-      <div className="education-meta">
-        <span>Secondary Education</span>
-        <span>2016 - 2018</span>
-      </div>
-
-      <span className="education-note">
-        Established the foundation for my academic and technical journey.
-      </span>
-    </div>
-
-  </div>
-
-</section>
-
-
-      {/* CONTACT */}
-
-      <section className="contact-section" id="contact">
-
-        <div className="contact-inner">
-
-          <span className="section-index">06 — LET'S CONNECT</span>
-
-          <h2>
-            Have an idea?
-            <br />
-            <em>Let's make it happen.</em>
+      {/* PROCESS */}
+      <section className="section-shell process-section" id="process">
+        <SectionLabel number="05">HOW I BUILD</SectionLabel>
+        <div className="process-heading" data-reveal>
+          <h2 className="section-heading">
+            From the first idea to a <em>working experience.</em>
           </h2>
-
-          <p>
-            Interested in software engineering, AI, research
-            or exciting opportunities? Let's connect.
+          <p className="body-muted">
+            A simple, iterative approach to solving problems.
           </p>
-
-          <a
-            href={socialLinks.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="contact-button"
-          >
-            Connect on GitHub <span>↗</span>
-          </a>
-
-          <div className="social-links">
-
-            <a
-              href={socialLinks.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub ↗
-            </a>
-
-            <a
-              href={socialLinks.leetcode}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LeetCode ↗
-            </a>
-
-          </div>
-
         </div>
 
+        <div className="process-grid">
+          {[
+            ["01", "Understand", "Define the problem and identify what matters."],
+            ["02", "Structure", "Break the idea into practical building blocks."],
+            ["03", "Build", "Develop, test, and connect the pieces."],
+            ["04", "Refine", "Improve usability, performance, and reliability."],
+          ].map(([number, title, description]) => (
+            <article className="process-card" key={number} data-reveal>
+              <span>{number}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <ArrowDownRight size={19} />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* EDUCATION */}
+      <section className="section-shell journey-section" id="journey">
+        <SectionLabel number="06">EDUCATION & JOURNEY</SectionLabel>
+        <div className="journey-layout">
+          <div className="journey-heading" data-reveal>
+            <div className="journey-icon"><GraduationCap size={24} /></div>
+            <h2 className="section-heading">
+              Learning today.<br /><em>Building for tomorrow.</em>
+            </h2>
+            <p className="body-muted">
+              My academic journey in computer science and engineering.
+            </p>
+          </div>
+
+          <div className="education-list">
+            {education.map((item, index) => (
+              <article className="education-item" key={item.period} data-reveal>
+                <span className="education-number">0{index + 1}</span>
+                <div>
+                  <span className="education-period">{item.period}</span>
+                  <h3>{item.degree}</h3>
+                  <p>{item.institute}</p>
+                  <small>{item.location}</small>
+                </div>
+                <ArrowUpRight size={18} />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section className="section-shell contact-section" id="contact">
+        <div className="contact-card" data-reveal>
+          <div className="contact-grid-bg" />
+          <div className="contact-top">
+            <span>LET&apos;S CONNECT</span>
+            <span>ROHIT SINGH / 2026</span>
+          </div>
+          <div className="contact-main">
+            <div>
+              <p className="contact-kicker">HAVE AN IDEA?</p>
+              <h2>
+                Let&apos;s turn it into
+                <br />
+                something <em>meaningful.</em>
+              </h2>
+            </div>
+            <a
+              href="https://github.com/rohitsinghrs"
+              target="_blank"
+              rel="noreferrer"
+              className="contact-cta"
+            >
+              <span>Let&apos;s work together</span>
+              <span className="contact-arrow"><ArrowUpRight size={21} /></span>
+            </a>
+          </div>
+          <div className="contact-bottom">
+            <span>DEVELOPMENT · AI · RESEARCH</span>
+            <span>AVAILABLE FOR OPPORTUNITIES</span>
+          </div>
+        </div>
+
+        <div className="contact-links">
+          <a href="https://github.com/rohitsinghrs" target="_blank" rel="noreferrer">
+            <Code2 size={18} /> GitHub <ArrowUpRight size={14} />
+          </a>
+          <a href="https://leetcode.com/u/Rohit_leetcoder1/" target="_blank" rel="noreferrer">
+            <Code2 size={18} /> LeetCode <ArrowUpRight size={14} />
+          </a>
+          <a href="https://www.linkedin.com/in/rohit-singh-1a2b3c4d5e/" target="_blank" rel="noreferrer">
+            <span className="linkedin-mark">in</span>
+          </a>
+        </div>
       </section>
 
       {/* FOOTER */}
-
-      <footer className="footer">
-
-        <a href="#home" className="footer-brand">
-          Rohit Singh<span>.</span>
+      <footer className="footer section-shell">
+        <a href="#home" className="brand footer-brand">
+          <span className="brand-symbol">R.</span>
+          <span>Rohit Singh</span>
         </a>
-
-        <span>© 2026 ROHIT SINGH</span>
-
-        <a href="#home" className="back-to-top">
-          BACK TO TOP ↑
+        <p>Designed with curiosity. Built with code.</p>
+        <a href="#home" className="back-top">
+          BACK TO TOP <ArrowUp size={14} />
         </a>
-
+        <span className="footer-copy">© 2026 ROHIT SINGH</span>
       </footer>
-
     </main>
   );
 }

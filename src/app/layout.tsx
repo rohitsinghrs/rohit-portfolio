@@ -1,20 +1,10 @@
-
 import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Rohit Singh | Software Developer & AI Engineer",
+  title: "Rohit Singh | Developer & AI Enthusiast",
   description:
-    "Portfolio of Rohit Singh - Software Developer, AI Engineer and Computer Science Engineering student building intelligent digital solutions.",
-  keywords: [
-    "Rohit Singh",
-    "Software Developer",
-    "AI Engineer",
-    "Next.js",
-    "Machine Learning",
-    "Data Engineering",
-  ],
-  authors: [{ name: "Rohit Singh" }],
+    "Rohit Singh — Computer Science student exploring full-stack development, artificial intelligence, machine learning, and Green AI research.",
 };
 
 export default function RootLayout({
