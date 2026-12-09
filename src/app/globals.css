@@ -1438,3 +1438,430 @@ button {
   }
 
 }
+
+
+/* =========================================
+   PREMIUM PORTFOLIO ANIMATION SYSTEM
+   ========================================= */
+
+/* Smooth text rendering */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* -----------------------------------------
+   1. CINEMATIC HERO TEXT ANIMATION
+----------------------------------------- */
+
+.hero-kicker {
+  animation: cinematicFade 1s ease both;
+}
+
+.hero-title {
+  animation: heroTitleReveal 1.4s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.hero-title em {
+  display: inline-block;
+  animation: nameItalicReveal 1.5s cubic-bezier(.2,.7,.2,1) .25s both;
+}
+
+.hero-description {
+  animation: cinematicFade 1s ease .6s both;
+}
+
+.hero-actions {
+  animation: cinematicFade 1s ease .85s both;
+}
+
+@keyframes cinematicFade {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroTitleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(75px) scale(.96);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes nameItalicReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) skewY(5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) skewY(0);
+  }
+}
+
+/* -----------------------------------------
+   2. SCROLL REVEAL ANIMATIONS
+----------------------------------------- */
+
+/* Modern browsers supporting scroll timelines */
+
+@supports (animation-timeline: view()) {
+
+  .section-heading,
+  .section-title,
+  .section-intro,
+  .body-copy,
+  .about-details,
+  .skill-card,
+  .project-card,
+  .research-content,
+  .education-card,
+  .contact-inner > * {
+    animation: scrollReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+
+}
+
+@keyframes scrollReveal {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* -----------------------------------------
+   3. STAGGERED CARD ANIMATIONS
+----------------------------------------- */
+
+.skills-grid .skill-card:nth-child(1),
+.projects-grid .project-card:nth-child(1) {
+  animation-delay: .05s;
+}
+
+.skills-grid .skill-card:nth-child(2),
+.projects-grid .project-card:nth-child(2) {
+  animation-delay: .15s;
+}
+
+.skills-grid .skill-card:nth-child(3),
+.projects-grid .project-card:nth-child(3) {
+  animation-delay: .25s;
+}
+
+.skills-grid .skill-card:nth-child(4),
+.projects-grid .project-card:nth-child(4) {
+  animation-delay: .35s;
+}
+
+/* -----------------------------------------
+   4. PREMIUM TEXT HOVER EFFECTS
+----------------------------------------- */
+
+.section-title,
+.project-card h3,
+.education-card h2,
+.contact-inner h2 {
+  transition:
+    color .4s ease,
+    letter-spacing .4s ease;
+}
+
+.project-card:hover h3 {
+  color: var(--accent);
+  letter-spacing: .3px;
+}
+
+.skill-card h3,
+.education-card h2 {
+  transition: transform .35s ease, color .35s ease;
+}
+
+.skill-card:hover h3,
+.education-card:hover h2 {
+  color: var(--accent);
+  transform: translateX(5px);
+}
+
+/* -----------------------------------------
+   5. ANIMATED UNDERLINE LINKS
+----------------------------------------- */
+
+.nav-links a:not(.nav-contact),
+.social-links a,
+.text-link,
+.project-link {
+  position: relative;
+}
+
+.nav-links a:not(.nav-contact)::after,
+.social-links a::after,
+.text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .4s cubic-bezier(.2,.7,.2,1);
+}
+
+.nav-links a:hover::after,
+.social-links a:hover::after,
+.text-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* -----------------------------------------
+   6. PROJECT CARD INTERACTIONS
+----------------------------------------- */
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(211,243,106,.09),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity .5s ease;
+  pointer-events: none;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.project-technologies span,
+.skill-list span {
+  transition:
+    color .3s ease,
+    background .3s ease,
+    border-color .3s ease,
+    transform .3s ease;
+}
+
+.project-technologies span:hover,
+.skill-list span:hover {
+  color: #080808;
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* -----------------------------------------
+   7. PORTRAIT FLOATING EFFECT
+----------------------------------------- */
+
+.portrait-wrapper {
+  animation: portraitFloat 7s ease-in-out infinite;
+}
+
+@keyframes portraitFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* -----------------------------------------
+   8. NAVBAR PREMIUM INTERACTION
+----------------------------------------- */
+
+.navbar {
+  transition:
+    background .4s ease,
+    border-color .4s ease,
+    box-shadow .4s ease;
+}
+
+.nav-contact {
+  transition:
+    background .35s ease,
+    color .35s ease,
+    transform .35s ease,
+    border-color .35s ease;
+}
+
+.nav-contact:hover {
+  background: var(--accent);
+  color: #080808 !important;
+  transform: translateY(-2px);
+}
+
+/* -----------------------------------------
+   9. BUTTON MICRO INTERACTIONS
+----------------------------------------- */
+
+.hero-button,
+.contact-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-button span,
+.contact-button span {
+  display: inline-block;
+  transition: transform .35s ease;
+}
+
+.hero-button:hover span,
+.contact-button:hover span {
+  transform: translate(4px, -3px);
+}
+
+/* -----------------------------------------
+   10. SECTION DIVIDER ANIMATION
+----------------------------------------- */
+
+.section-heading .heading-line {
+  transform-origin: left;
+  transition: transform 1s ease;
+}
+
+.section-heading:hover .heading-line {
+  transform: scaleX(.94);
+}
+
+/* -----------------------------------------
+   11. EDUCATION CARD ANIMATION
+----------------------------------------- */
+
+.education-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.education-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 0;
+  background: var(--accent);
+  transition: height .5s ease;
+}
+
+.education-card:hover::after {
+  height: 100%;
+}
+
+/* -----------------------------------------
+   12. CONTACT SECTION ANIMATION
+----------------------------------------- */
+
+.contact-inner h2 {
+  transition: transform .5s ease;
+}
+
+.contact-inner:hover h2 {
+  transform: translateY(-4px);
+}
+
+.contact-button {
+  box-shadow: 0 0 0 rgba(211,243,106,0);
+}
+
+.contact-button:hover {
+  box-shadow: 0 0 35px rgba(211,243,106,.18);
+}
+
+/* -----------------------------------------
+   13. RESPONSIVE ANIMATION CONTROL
+----------------------------------------- */
+
+@media (max-width: 600px) {
+
+  .portrait-wrapper {
+    animation-duration: 8s;
+  }
+
+  .hero-title {
+    animation-duration: 1s;
+  }
+
+  .project-card,
+  .skill-card,
+  .education-card {
+    transition-duration: .3s;
+  }
+
+}
+
+/* -----------------------------------------
+   14. ACCESSIBILITY
+----------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .portrait-wrapper,
+  .hero-title,
+  .hero-title em,
+  .hero-kicker,
+  .hero-description,
+  .hero-actions {
+    animation: none !important;
+  }
+
+  @supports (animation-timeline: view()) {
+    .section-heading,
+    .section-title,
+    .section-intro,
+    .body-copy,
+    .about-details,
+    .skill-card,
+    .project-card,
+    .research-content,
+    .education-card,
+    .contact-inner > * {
+      animation: none !important;
+    }
+  }
+
+}
