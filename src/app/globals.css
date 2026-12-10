@@ -558,7 +558,7 @@ main {
   padding: 10px 15px;
   border: 1px solid rgba(74, 107, 137, 0.18);
   border-radius: 50px;
-  background: rgba(250, 252, 255, 0.9);
+  background: rgba(250, 254, 255, 0.899);
   box-shadow: 0 5px 20px rgba(35, 67, 96, 0.06);
   color: #101011;
   font: 9px var(--mono);
