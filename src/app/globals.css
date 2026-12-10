@@ -1699,3 +1699,358 @@ main {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =========================================
+   CONTACT MODAL — LET'S TALK
+   ========================================= */
+
+.contact-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(5, 9, 15, 0.68);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  animation: contactFadeIn 0.28s ease both;
+}
+
+.contact-modal {
+  position: relative;
+  isolation: isolate;
+  width: min(690px, 100%);
+  max-height: min(850px, calc(100dvh - 48px));
+  overflow-y: auto;
+  padding: 48px;
+  color: #e8edf5;
+  border: 1px solid rgba(185, 204, 226, 0.13);
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(36, 70, 112, 0.32), transparent 34%),
+    #0c1017;
+  box-shadow: 0 35px 100px rgba(0, 0, 0, 0.48);
+  animation: contactModalIn 0.42s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.contact-modal-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.78;
+  background-image:
+    linear-gradient(rgba(180, 200, 222, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 200, 222, 0.075) 1px, transparent 1px);
+  background-size: 41px 41px;
+  mask-image: linear-gradient(to bottom, black, rgba(0,0,0,.65));
+}
+
+.contact-modal::before,
+.contact-modal::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(166, 194, 225, 0.10);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.contact-modal::before {
+  top: -180px;
+  right: -105px;
+}
+
+.contact-modal::after {
+  bottom: -260px;
+  left: 24%;
+}
+
+.contact-modal-close {
+  position: absolute;
+  top: 46px;
+  right: 46px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: #9ba8b8;
+  border: 1px solid rgba(185, 204, 226, 0.17);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.045);
+  cursor: pointer;
+  transition: color .25s ease, background .25s ease, transform .25s ease;
+}
+
+.contact-modal-close:hover {
+  color: #fff;
+  background: rgba(255,255,255,.11);
+  transform: rotate(90deg);
+}
+
+.contact-modal-kicker,
+.contact-modal-footer {
+  position: relative;
+  z-index: 1;
+  color: #778493;
+  font: 500 10px var(--mono);
+  letter-spacing: 2px;
+}
+
+.contact-modal h2 {
+  position: relative;
+  z-index: 1;
+  max-width: 530px;
+  margin-top: 22px;
+  color: #e8edf5;
+  font: 300 clamp(42px, 6vw, 59px)/1.04 var(--display);
+  letter-spacing: -0.075em;
+}
+
+.contact-modal-description {
+  position: relative;
+  z-index: 1;
+  max-width: 490px;
+  margin-top: 20px;
+  color: #8994a2;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.contact-modal-options {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 13px;
+  margin-top: 38px;
+}
+
+.contact-modal-option {
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  padding: 17px 21px;
+  color: #e5eaf2;
+  border: 1px solid rgba(190, 207, 228, 0.13);
+  border-radius: 21px;
+  background: rgba(255,255,255,0.055);
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+
+.contact-modal-option:hover {
+  transform: translateY(-3px);
+  border-color: rgba(151, 187, 226, 0.38);
+  background: rgba(255,255,255,0.09);
+}
+
+.contact-modal-option-icon {
+  flex: 0 0 53px;
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  color: #d9e2ef;
+  border: 1px solid rgba(190, 207, 228, 0.14);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.055);
+}
+
+.contact-modal-option-icon.email { color: #ff594e; }
+.contact-modal-option-icon.linkedin { color: #168bd5; }
+.contact-modal-option-icon.instagram { color: #ff527c; }
+.contact-modal-option-icon.resume { color: #9fc5ed; }
+
+.contact-modal-option-copy {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-modal-option-copy strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.contact-modal-option-copy small {
+  overflow-wrap: anywhere;
+  color: #828c99;
+  font-size: 12px;
+}
+
+.contact-modal-option-arrow {
+  flex: 0 0 auto;
+  color: #687483;
+}
+
+.contact-modal-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 33px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(190, 207, 228, 0.13);
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+
+.contact-modal-footer span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-modal-footer i {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #4d8bc7;
+  box-shadow: 0 0 0 4px rgba(77,139,199,.13);
+}
+
+@keyframes contactFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes contactModalIn {
+  from { opacity: 0; transform: translateY(18px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 600px) {
+  .contact-modal-backdrop {
+    padding: 12px;
+    align-items: center;
+  }
+
+  .contact-modal {
+    max-height: calc(100dvh - 24px);
+    padding: 34px 21px 25px;
+    border-radius: 25px;
+  }
+
+  .contact-modal-close {
+    top: 24px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .contact-modal-kicker { font-size: 8px; }
+  .contact-modal h2 {
+    max-width: 82%;
+    margin-top: 25px;
+    font-size: clamp(39px, 10vw, 48px);
+  }
+
+  .contact-modal-description {
+    margin-top: 15px;
+    font-size: 12px;
+  }
+
+  .contact-modal-options { gap: 10px; margin-top: 27px; }
+  .contact-modal-option {
+    min-height: 78px;
+    gap: 13px;
+    padding: 12px;
+    border-radius: 17px;
+  }
+
+  .contact-modal-option-icon {
+    flex-basis: 45px;
+    width: 45px;
+    height: 45px;
+  }
+
+  .contact-modal-option-copy strong { font-size: 13px; }
+  .contact-modal-option-copy small { font-size: 10px; }
+  .contact-modal-footer { font-size: 7px; margin-top: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-modal-backdrop,
+  .contact-modal {
+    animation: none !important;
+  }
+}
+
+.social-icon {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #e5e7eb;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 50%;
+  flex-shrink: 0;
+
+
+/* CONTACT MODAL FIX */
+
+.contact-modal-eyebrow {
+  position: relative;
+  z-index: 1;
+  color: #778493;
+  font: 500 10px var(--mono);
+  letter-spacing: 2px;
+}
+
+.email-icon {
+  color: #ff594e;
+}
+
+.linkedin-icon {
+  color: #168bd5;
+}
+
+.instagram-icon {
+  color: #ff527c;
+}
+
+.resume-icon {
+  color: #9fc5ed;
+}
+
+.github-icon {
+  color: #e5eaf2;
+}
+
+.modal-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-availability i {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #4d8bc7;
+  box-shadow: 0 0 0 4px rgba(77,139,199,.13);
+}
+
+.modal-resume-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a9c5dd;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.modal-resume-download:hover {
+  color: #fff;
+}
+}
