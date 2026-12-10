@@ -1066,29 +1066,26 @@ export default function Home() {
 
               <div className="contact-modal-options">
 
-                
-{/* EMAIL */}
+                {/* EMAIL */}
 
-<a
-  href="https://mail.google.com/mail/?view=cm&fs=1&to=rs9544897%40gmail.com"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="contact-modal-option"
->
-  <span className="contact-modal-option-icon email-icon">
-    <Mail size={21} />
-  </span>
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=rs9544897%40gmail.com"
+                  className="contact-modal-option"
+                >
+                  <span className="contact-modal-option-icon email-icon">
+                    <Mail size={21} />
+                  </span>
 
-  <span className="contact-modal-option-copy">
-    <strong>Send an email</strong>
-    <small>rs9544897@gmail.com</small>
-  </span>
+                  <span className="contact-modal-option-copy">
+                    <strong>Send an email</strong>
+                    <small>rs9544897@gmail.com</small>
+                  </span>
 
-  <ArrowUpRight
-    size={19}
-    className="contact-modal-option-arrow"
-  />
-</a>
+                  <ArrowUpRight
+                    size={19}
+                    className="contact-modal-option-arrow"
+                  />
+                </a>
 
                 {/* LINKEDIN */}
 
